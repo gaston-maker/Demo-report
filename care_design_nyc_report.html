@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Care Design NYC — Campaign Report</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --p: #2563EB;
+  --p-h: #1D4ED8;
+  --p-l: #EFF6FF;
+  --bg: #EEF2FF;
+  --card: #FFFFFF;
+  --border: #DBEAFE;
+  --border-mid: #BFDBFE;
+  --t9: #0F172A;
+  --t6: #475569;
+  --t4: #94A3B8;
+  --green: #10B981;
+  --green-bg: #ECFDF5;
+  --orange: #F59E0B;
+  --orange-bg: #FFFBEB;
+  --red: #EF4444;
+  --red-bg: #FEF2F2;
+  --cyan: #06B6D4;
+  --purple: #8B5CF6;
+  --purple-bg: #F5F3FF;
+  --purple-border: #DDD6FE;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: var(--bg);
+  font-family: 'Sora', sans-serif;
+  color: var(--t9);
+  min-height: 100vh;
+  padding-bottom: 64px;
+}
+
+/* ── TOPBAR ── */
+.topbar {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 6px rgba(37,99,235,.07);
+  padding: 13px 40px;
+  display: flex; align-items: center; gap: 16px;
+}
+.topbar-logo {
+  font-size: 15px; font-weight: 800; letter-spacing: -.4px; color: var(--p);
+}
+.topbar-sep { width: 1px; height: 20px; background: var(--border); }
+.topbar-badge {
+  background: var(--p-l); color: var(--p);
+  font-family: 'DM Mono', monospace;
+  font-size: 9px; letter-spacing: 2.5px; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 20px; border: 1px solid var(--border-mid);
+}
+.topbar-client { font-size: 14px; font-weight: 600; color: var(--t9); }
+.topbar-right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.topbar-date {
+  font-family: 'DM Mono', monospace; font-size: 11px; color: var(--t4);
+}
+.live-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--green);
+  box-shadow: 0 0 0 2px var(--green-bg);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+/* ── LAYOUT ── */
+.container { max-width: 1100px; margin: 0 auto; padding: 36px 40px 0; }
+
+/* ── HERO ── */
+.hero {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  margin-bottom: 32px; gap: 24px;
+}
+.hero-left {}
+.hero-eyebrow {
+  font-family: 'DM Mono', monospace; font-size: 10px;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--p); margin-bottom: 8px;
+}
+.hero-title {
+  font-size: 28px; font-weight: 800; letter-spacing: -.6px; line-height: 1.2;
+  color: var(--t9);
+}
+.hero-title span { color: var(--p); }
+.hero-sub { font-size: 13px; color: var(--t6); margin-top: 8px; }
+.hero-meta {
+  display: flex; align-items: center; gap: 20px; flex-shrink: 0;
+}
+.hero-meta-item { text-align: right; }
+.hero-meta-label {
+  font-family: 'DM Mono', monospace; font-size: 9px;
+  letter-spacing: 1.5px; text-transform: uppercase; color: var(--t4);
+  margin-bottom: 3px;
+}
+.hero-meta-value { font-size: 13px; font-weight: 600; color: var(--t6); }
+
+/* ── SECTION HEADER ── */
+.section-header {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px; margin-top: 36px;
+}
+.section-title {
+  font-size: 12px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--t4);
+}
+.section-line { flex: 1; height: 1px; background: var(--border); }
+
+/* ── KPI CARDS ── */
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px;
+  margin-bottom: 4px;
+}
+.kpi-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 20px;
+  position: relative; overflow: hidden;
+  transition: box-shadow .2s, transform .2s;
+}
+.kpi-card:hover { box-shadow: 0 4px 20px rgba(37,99,235,.1); transform: translateY(-1px); }
+.kpi-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--accent, var(--p));
+  border-radius: 12px 12px 0 0;
+}
+.kpi-label {
+  font-family: 'DM Mono', monospace; font-size: 9px;
+  letter-spacing: 1.5px; text-transform: uppercase; color: var(--t4);
+  margin-bottom: 10px;
+}
+.kpi-value {
+  font-size: 26px; font-weight: 800; letter-spacing: -.5px;
+  color: var(--t9); line-height: 1;
+}
+.kpi-value.accent { color: var(--accent, var(--p)); }
+.kpi-sub {
+  font-size: 11px; color: var(--t4); margin-top: 6px;
+}
+.kpi-tag {
+  display: inline-block;
+  font-family: 'DM Mono', monospace; font-size: 9px;
+  padding: 2px 7px; border-radius: 20px; margin-top: 6px;
+  background: var(--tag-bg); color: var(--tag-c); border: 1px solid var(--tag-border);
+}
+
+/* ── FUNNEL ── */
+.funnel-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 28px 28px 24px;
+}
+.funnel-title {
+  font-size: 13px; font-weight: 700; color: var(--t9); margin-bottom: 22px;
+  display: flex; align-items: center; gap: 8px;
+}
+.funnel-grid { display: flex; flex-direction: column; gap: 10px; }
+.funnel-row { display: flex; align-items: center; gap: 14px; }
+.funnel-label {
+  width: 210px; flex-shrink: 0;
+  font-size: 12px; color: var(--t6); font-weight: 500;
+  text-align: right;
+}
+.funnel-bar-wrap {
+  flex: 1; position: relative; height: 28px;
+  background: var(--bg); border-radius: 6px; overflow: hidden;
+}
+.funnel-bar {
+  height: 100%; border-radius: 6px;
+  background: var(--bar-color, var(--p));
+  opacity: var(--bar-opacity, 1);
+  transition: width 1s cubic-bezier(.25,.46,.45,.94);
+  display: flex; align-items: center; padding-left: 10px;
+  min-width: 28px;
+}
+.funnel-bar-val {
+  font-family: 'DM Mono', monospace; font-size: 11px;
+  font-weight: 500; color: white; white-space: nowrap;
+}
+.funnel-conv {
+  width: 90px; flex-shrink: 0;
+  font-family: 'DM Mono', monospace; font-size: 11px;
+  color: var(--t4); text-align: right;
+}
+.funnel-conv.warn { color: var(--orange); }
+.funnel-conv.crit { color: var(--red); }
+.funnel-conv.good { color: var(--green); }
+.funnel-arrow {
+  width: 14px; flex-shrink: 0; text-align: center;
+  font-size: 10px; color: var(--t4);
+}
+
+/* ── TWO COLS ── */
+.two-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+/* ── TABLE ── */
+.table-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; overflow: hidden;
+}
+.table-header {
+  padding: 16px 20px; border-bottom: 1px solid var(--border);
+  font-size: 13px; font-weight: 700; color: var(--t9);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.table-header-sub { font-size: 11px; font-weight: 400; color: var(--t4); }
+table { width: 100%; border-collapse: collapse; }
+th {
+  padding: 10px 16px; text-align: left;
+  font-family: 'DM Mono', monospace; font-size: 9px;
+  letter-spacing: 1.5px; text-transform: uppercase; color: var(--t4);
+  background: #F8FAFF; border-bottom: 1px solid var(--border);
+}
+td {
+  padding: 11px 16px; font-size: 12px; color: var(--t6);
+  border-bottom: 1px solid var(--bg);
+}
+tr:last-child td { border-bottom: none; }
+tr.total-row td {
+  background: var(--p-l); color: var(--p);
+  font-weight: 700; font-size: 12px;
+  border-top: 1px solid var(--border);
+}
+.td-number {
+  font-family: 'DM Mono', monospace; text-align: right;
+  color: var(--t9); font-weight: 500;
+}
+.td-rate {
+  font-family: 'DM Mono', monospace; text-align: right;
+}
+.td-rate.good { color: var(--green); }
+.td-rate.warn { color: var(--orange); }
+.td-rate.crit { color: var(--red); }
+.td-rate.neutral { color: var(--t4); }
+.week-badge {
+  display: inline-block;
+  background: var(--p-l); color: var(--p);
+  font-family: 'DM Mono', monospace; font-size: 9px;
+  padding: 2px 7px; border-radius: 20px; border: 1px solid var(--border-mid);
+  margin-right: 6px;
+}
+.partial-badge {
+  display: inline-block;
+  background: var(--orange-bg); color: var(--orange);
+  font-family: 'DM Mono', monospace; font-size: 9px;
+  padding: 2px 7px; border-radius: 20px;
+}
+
+/* ── TIME STAGE ── */
+.time-grid { display: flex; flex-direction: column; gap: 10px; padding: 20px; }
+.time-row { display: flex; align-items: center; gap: 12px; }
+.time-stage {
+  width: 130px; flex-shrink: 0;
+  font-size: 11px; color: var(--t6); font-weight: 500;
+}
+.time-bar-wrap {
+  flex: 1; height: 18px;
+  background: var(--bg); border-radius: 4px; overflow: hidden;
+}
+.time-bar {
+  height: 100%; border-radius: 4px;
+  background: linear-gradient(90deg, var(--p), var(--cyan));
+  transition: width .8s ease;
+}
+.time-val {
+  width: 55px; flex-shrink: 0;
+  font-family: 'DM Mono', monospace; font-size: 11px;
+  color: var(--t9); font-weight: 500; text-align: right;
+}
+
+/* ── AI INSIGHTS ── */
+.insights-grid { display: flex; flex-direction: column; gap: 12px; }
+.insight-card {
+  background: var(--card);
+  border: 1px solid var(--purple-border);
+  border-left: 3px solid var(--purple);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: box-shadow .2s;
+}
+.insight-card:hover { box-shadow: 0 4px 20px rgba(139,92,246,.12); }
+.insight-trigger {
+  padding: 16px 20px;
+  display: flex; align-items: center; gap: 14px;
+  cursor: pointer; user-select: none;
+}
+.insight-icon {
+  width: 32px; height: 32px; border-radius: 8px;
+  background: var(--purple-bg); display: flex; align-items: center;
+  justify-content: center; font-size: 14px; flex-shrink: 0;
+}
+.insight-header { flex: 1; }
+.insight-type {
+  font-family: 'DM Mono', monospace; font-size: 9px;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--purple); margin-bottom: 3px;
+}
+.insight-title { font-size: 13px; font-weight: 700; color: var(--t9); }
+.insight-badge {
+  flex-shrink: 0; padding: 3px 10px; border-radius: 20px;
+  font-family: 'DM Mono', monospace; font-size: 9px; font-weight: 500;
+  letter-spacing: .5px;
+}
+.badge-crit { background: var(--red-bg); color: var(--red); border: 1px solid #FECACA; }
+.badge-warn { background: var(--orange-bg); color: var(--orange); border: 1px solid #FDE68A; }
+.badge-ok { background: var(--green-bg); color: var(--green); border: 1px solid #A7F3D0; }
+.badge-info { background: var(--p-l); color: var(--p); border: 1px solid var(--border-mid); }
+.insight-chevron {
+  font-size: 11px; color: var(--t4); margin-left: 8px; flex-shrink: 0;
+  transition: transform .25s;
+}
+.insight-card.open .insight-chevron { transform: rotate(180deg); }
+.insight-body {
+  display: none; padding: 0 20px 20px 66px;
+  border-top: 1px solid var(--purple-bg);
+}
+.insight-card.open .insight-body { display: block; }
+.insight-text {
+  font-size: 13px; color: var(--t6); line-height: 1.7;
+  margin-bottom: 14px; margin-top: 14px;
+}
+.insight-actions { display: flex; flex-direction: column; gap: 8px; }
+.insight-action {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 14px; border-radius: 8px;
+  background: var(--purple-bg); border: 1px solid var(--purple-border);
+}
+.action-dot {
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--purple); color: white;
+  font-size: 9px; font-weight: 700; display: flex;
+  align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;
+}
+.action-text { font-size: 12px; color: var(--t6); line-height: 1.5; }
+.action-text strong { color: var(--t9); font-weight: 600; }
+
+/* ── TAKEAWAYS ── */
+.takeaways-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 24px 28px;
+}
+.takeaways-title {
+  font-size: 13px; font-weight: 700; color: var(--t9); margin-bottom: 18px;
+  display: flex; align-items: center; gap: 8px;
+}
+.takeaways-list { display: flex; flex-direction: column; gap: 10px; }
+.takeaway-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 12px 14px; border-radius: 8px;
+  background: var(--bg); border: 1px solid var(--border);
+}
+.takeaway-num {
+  font-family: 'DM Mono', monospace; font-size: 11px;
+  font-weight: 500; color: var(--p); flex-shrink: 0; width: 18px;
+}
+.takeaway-text { font-size: 12px; color: var(--t6); line-height: 1.6; }
+.takeaway-text strong { color: var(--t9); font-weight: 600; }
+
+/* ── FOOTER ── */
+.footer {
+  margin-top: 48px; padding-top: 20px;
+  border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.footer-brand { font-size: 12px; font-weight: 700; color: var(--p); }
+.footer-note { font-size: 11px; color: var(--t4); font-family: 'DM Mono', monospace; }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-logo">Soter</div>
+  <div class="topbar-sep"></div>
+  <div class="topbar-badge">Campaign Report</div>
+  <div class="topbar-client">Care Design NYC</div>
+  <div class="topbar-right">
+    <div class="live-dot"></div>
+    <div class="topbar-date">Week 5 · Mar 23–26, 2026</div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Bi-weekly Performance Report</div>
+      <div class="hero-title">Care Design <span>NYC</span></div>
+      <div class="hero-sub">Direct Support Professional · Active campaign · 5 weeks running</div>
+    </div>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <div class="hero-meta-label">Launch</div>
+        <div class="hero-meta-value">Feb 22, 2026</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-label">Report Date</div>
+        <div class="hero-meta-value">Mar 26, 2026</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KPIs -->
+  <div class="section-header">
+    <div class="section-title">Key Metrics</div>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card" style="--accent:#2563EB">
+      <div class="kpi-label">Total Applicants</div>
+      <div class="kpi-value">86</div>
+      <div class="kpi-sub">Since Feb 22</div>
+    </div>
+    <div class="kpi-card" style="--accent:#10B981">
+      <div class="kpi-label">Qualified</div>
+      <div class="kpi-value accent">52.3%</div>
+      <div class="kpi-sub">45 of 86</div>
+      <span class="kpi-tag" style="--tag-bg:#ECFDF5;--tag-c:#10B981;--tag-border:#A7F3D0">Strong</span>
+    </div>
+    <div class="kpi-card" style="--accent:#F59E0B">
+      <div class="kpi-label">Interview Scheduling</div>
+      <div class="kpi-value accent">24.4%</div>
+      <div class="kpi-sub">11 of 45 reviewed</div>
+      <span class="kpi-tag" style="--tag-bg:#FFFBEB;--tag-c:#F59E0B;--tag-border:#FDE68A">Monitor</span>
+    </div>
+    <div class="kpi-card" style="--accent:#EF4444">
+      <div class="kpi-label">Interviews Confirmed</div>
+      <div class="kpi-value accent">9.1%</div>
+      <div class="kpi-sub">1 of 11 scheduled</div>
+      <span class="kpi-tag" style="--tag-bg:#FEF2F2;--tag-c:#EF4444;--tag-border:#FECACA">Critical</span>
+    </div>
+    <div class="kpi-card" style="--accent:#06B6D4">
+      <div class="kpi-label">Started Working</div>
+      <div class="kpi-value" style="color:#06B6D4">1</div>
+      <div class="kpi-sub">Avg 1.7d in review</div>
+    </div>
+  </div>
+
+  <!-- FUNNEL -->
+  <div class="section-header">
+    <div class="section-title">Hiring Funnel</div>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="funnel-card">
+    <div class="funnel-title">
+      📊 Cumulative Pipeline — Feb 22 to Mar 26
+    </div>
+    <div class="funnel-grid">
+
+      <div class="funnel-row">
+        <div class="funnel-label">Applicants</div>
+        <div class="funnel-bar-wrap">
+          <div class="funnel-bar" style="width:100%;--bar-color:#2563EB">
+            <span class="funnel-bar-val">86</span>
+          </div>
+        </div>
+        <div class="funnel-conv neutral" style="color:var(--t4)">100%</div>
+      </div>
+
+      <div class="funnel-row">
+        <div class="funnel-label">Qualified</div>
+        <div class="funnel-bar-wrap">
+          <div class="funnel-bar" style="width:52.3%;--bar-color:#2563EB;opacity:.85">
+            <span class="funnel-bar-val">45</span>
+          </div>
+        </div>
+        <div class="funnel-conv good">52.3%</div>
+      </div>
+
+      <div class="funnel-row">
+        <div class="funnel-label">Review</div>
+        <div class="funnel-bar-wrap">
+          <div class="funnel-bar" style="width:52.3%;--bar-color:#2563EB;opacity:.7">
+            <span class="funnel-bar-val">45</span>
+          </div>
+        </div>
+        <div class="funnel-conv neutral" style="color:var(--t4)">100%</div>
+      </div>
+
+      <div class="funnel-row">
+        <div class="funnel-label">1st Interview Scheduling</div>
+        <div class="funnel-bar-wrap">
+          <div class="funnel-bar" style="width:12.8%;--bar-color:#F59E0B">
+            <span class="funnel-bar-val">11</span>
+          </div>
+        </div>
+        <div class="funnel-conv warn">24.4%</div>
+      </div>
+
+      <div class="funnel-row">
+        <div class="funnel-label">1st Interview Confirmed</div>
+        <div class="funnel-bar-wrap">
+          <div class="funnel-bar" style="width:1.2%;--bar-color:#EF4444">
+            <span class="funnel-bar-val" style="color:var(--red);background:none;padding-left:4px;font-weight:700">1</span>
+          </div>
+        </div>
+        <div class="funnel-conv crit">9.1%</div>
+      </div>
+
+      <div class="funnel-row">
+        <div class="funnel-label">Hiring Manager Review</div>
+        <div class="funnel-bar-wrap">
+          <div class="funnel-bar" style="width:0%;--bar-color:#EF4444;min-width:0">
+          </div>
+        </div>
+        <div class="funnel-conv neutral" style="color:var(--t4)">—</div>
+      </div>
+
+      <div class="funnel-row">
+        <div class="funnel-label">Offer Extended</div>
+        <div class="funnel-bar-wrap">
+          <div class="funnel-bar" style="width:0%;min-width:0"></div>
+        </div>
+        <div class="funnel-conv neutral" style="color:var(--t4)">—</div>
+      </div>
+
+      <div class="funnel-row">
+        <div class="funnel-label">Started Working</div>
+        <div class="funnel-bar-wrap">
+          <div class="funnel-bar" style="width:1.2%;--bar-color:#06B6D4">
+            <span class="funnel-bar-val">1</span>
+          </div>
+        </div>
+        <div class="funnel-conv" style="color:#06B6D4">1</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- WEEKLY TABLE + TIME IN STAGE -->
+  <div class="section-header">
+    <div class="section-title">Weekly Breakdown</div>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="two-cols">
+    <div class="table-card">
+      <div class="table-header">
+        Weekly Performance
+        <span class="table-header-sub">by applicant volume & qualification</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Week</th>
+            <th style="text-align:right">Applicants</th>
+            <th style="text-align:right">Qualified</th>
+            <th style="text-align:right">Qual. Rate</th>
+            <th style="text-align:right">Scheduling</th>
+            <th style="text-align:right">Confirmed</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="week-badge">W1</span>Feb 22–Mar 1</td>
+            <td class="td-number">0</td>
+            <td class="td-number">0</td>
+            <td class="td-rate neutral">—</td>
+            <td class="td-number">0</td>
+            <td class="td-number">0</td>
+          </tr>
+          <tr>
+            <td><span class="week-badge">W2</span>Mar 2–8</td>
+            <td class="td-number">28</td>
+            <td class="td-number">15</td>
+            <td class="td-rate good">53.6%</td>
+            <td class="td-number">5</td>
+            <td class="td-number">0</td>
+          </tr>
+          <tr>
+            <td><span class="week-badge">W3</span>Mar 9–15</td>
+            <td class="td-number">30</td>
+            <td class="td-number">15</td>
+            <td class="td-rate good">50.0%</td>
+            <td class="td-number">2</td>
+            <td class="td-number">1</td>
+          </tr>
+          <tr>
+            <td><span class="week-badge">W4</span>Mar 16–22</td>
+            <td class="td-number">21</td>
+            <td class="td-number">11</td>
+            <td class="td-rate good">52.4%</td>
+            <td class="td-number">2</td>
+            <td class="td-number">0</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="week-badge">W5</span>Mar 23–26
+              <span class="partial-badge">partial</span>
+            </td>
+            <td class="td-number">7</td>
+            <td class="td-number">4</td>
+            <td class="td-rate good">57.1%</td>
+            <td class="td-number">2</td>
+            <td class="td-number">0</td>
+          </tr>
+          <tr class="total-row">
+            <td>Total</td>
+            <td class="td-number">86</td>
+            <td class="td-number">45</td>
+            <td class="td-rate">52.3%</td>
+            <td class="td-number">11</td>
+            <td class="td-number">1</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-card">
+      <div class="table-header">
+        Avg. Time in Stage
+        <span class="table-header-sub">days per applicant</span>
+      </div>
+      <div class="time-grid">
+        <div class="time-row">
+          <div class="time-stage">Review</div>
+          <div class="time-bar-wrap">
+            <div class="time-bar" style="width:85%"></div>
+          </div>
+          <div class="time-val">1.7 days</div>
+        </div>
+        <div class="time-row">
+          <div class="time-stage" style="color:var(--t4)">1st Interview Sched.</div>
+          <div class="time-bar-wrap">
+            <div class="time-bar" style="width:0%"></div>
+          </div>
+          <div class="time-val" style="color:var(--t4)">—</div>
+        </div>
+        <div class="time-row">
+          <div class="time-stage" style="color:var(--t4)">1st Interview Conf.</div>
+          <div class="time-bar-wrap">
+            <div class="time-bar" style="width:0%"></div>
+          </div>
+          <div class="time-val" style="color:var(--t4)">—</div>
+        </div>
+        <div class="time-row">
+          <div class="time-stage" style="color:var(--t4)">HM Review</div>
+          <div class="time-bar-wrap">
+            <div class="time-bar" style="width:0%"></div>
+          </div>
+          <div class="time-val" style="color:var(--t4)">—</div>
+        </div>
+        <div class="time-row">
+          <div class="time-stage" style="color:var(--t4)">Offer Extended</div>
+          <div class="time-bar-wrap">
+            <div class="time-bar" style="width:0%"></div>
+          </div>
+          <div class="time-val" style="color:var(--t4)">—</div>
+        </div>
+        <div class="time-row">
+          <div class="time-stage" style="color:var(--t4)">Hired</div>
+          <div class="time-bar-wrap">
+            <div class="time-bar" style="width:0%"></div>
+          </div>
+          <div class="time-val" style="color:var(--t4)">—</div>
+        </div>
+      </div>
+      <div style="padding:0 20px 16px;font-size:11px;color:var(--t4);line-height:1.5">
+        Stages beyond Review have insufficient data. Time-in-stage metrics will populate as the pipeline advances.
+      </div>
+    </div>
+  </div>
+
+  <!-- AI INSIGHTS -->
+  <div class="section-header">
+    <div class="section-title">Analyst Insights</div>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="insights-grid">
+
+    <!-- INSIGHT 1: Critical bottleneck -->
+    <div class="insight-card" id="ins1">
+      <div class="insight-trigger" onclick="toggleInsight('ins1')">
+        <div class="insight-icon">🚨</div>
+        <div class="insight-header">
+          <div class="insight-type">Bottleneck · Stage 4→5</div>
+          <div class="insight-title">Interview confirmation rate is critically low at 9.1%</div>
+        </div>
+        <span class="insight-badge badge-crit">Critical</span>
+        <span class="insight-chevron">▼</span>
+      </div>
+      <div class="insight-body">
+        <div class="insight-text">
+          11 candidates entered the First Interview Scheduling stage, but only 1 confirmed the interview — a 9.1% conversion rate. This is the hardest drop-off in the entire funnel and the primary blocker preventing pipeline progression. At this rate, even doubling applicant volume won't move the needle. The issue is not top-of-funnel — it's responsiveness and scheduling friction at a critical handoff moment.
+        </div>
+        <div class="insight-actions">
+          <div class="insight-action">
+            <div class="action-dot">1</div>
+            <div class="action-text"><strong>Review the scheduling flow end-to-end.</strong> Are candidates receiving the scheduling link clearly? Is the Calendly link functional and showing available slots? Confirm with the tech team.</div>
+          </div>
+          <div class="insight-action">
+            <div class="action-dot">2</div>
+            <div class="action-text"><strong>Activate or reinforce automated follow-ups.</strong> A candidate who doesn't schedule within 24h needs a push — SMS or email reminder sequence. If not live, this is the first thing to enable.</div>
+          </div>
+          <div class="insight-action">
+            <div class="action-dot">3</div>
+            <div class="action-text"><strong>Cross-check the 10 unconfirmed candidates.</strong> Were they rejected, went silent, or is there a system/automation issue? Diagnose before assuming it's candidate behavior.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INSIGHT 2: Qualification strength -->
+    <div class="insight-card" id="ins2">
+      <div class="insight-trigger" onclick="toggleInsight('ins2')">
+        <div class="insight-icon">✅</div>
+        <div class="insight-header">
+          <div class="insight-type">Signal · Top of Funnel</div>
+          <div class="insight-title">Qualification rate holds consistently above 50% across all weeks</div>
+        </div>
+        <span class="insight-badge badge-ok">Positive</span>
+        <span class="insight-chevron">▼</span>
+      </div>
+      <div class="insight-body">
+        <div class="insight-text">
+          Every active week posted a qualification rate between 50% and 57.1%, with no significant variance. This indicates the prescreen logic is well-calibrated to the role and the sourcing is attracting a relevant audience. The top of funnel is not the problem — and that's an asset worth protecting when making any campaign adjustments.
+        </div>
+        <div class="insight-actions">
+          <div class="insight-action">
+            <div class="action-dot">1</div>
+            <div class="action-text"><strong>Don't touch the prescreen.</strong> The current logic is performing. Changes risk disrupting what's working and introducing noise into a signal that's already clear.</div>
+          </div>
+          <div class="insight-action">
+            <div class="action-dot">2</div>
+            <div class="action-text"><strong>Use this data in client conversations.</strong> A 52.3% cumulative qualification rate positions Soter's targeting as precise — communicate this proactively to reinforce confidence in the campaign.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INSIGHT 3: Volume deceleration -->
+    <div class="insight-card" id="ins3">
+      <div class="insight-trigger" onclick="toggleInsight('ins3')">
+        <div class="insight-icon">📉</div>
+        <div class="insight-header">
+          <div class="insight-type">Trend · Applicant Volume</div>
+          <div class="insight-title">Applicant volume is decelerating — W4 down 30% vs W2 peak</div>
+        </div>
+        <span class="insight-badge badge-warn">Watch</span>
+        <span class="insight-chevron">▼</span>
+      </div>
+      <div class="insight-body">
+        <div class="insight-text">
+          Week 2 delivered the campaign peak (28 applicants), Week 3 held strong (30), but Week 4 dropped to 21 — a 30% decline from peak. Week 5 is partial and already at 7, suggesting the trend is continuing. This is a natural pattern for Indeed campaigns as initial ad momentum fades, but it requires active management to avoid funnel stagnation at a point where the pipeline hasn't yet converted.
+        </div>
+        <div class="insight-actions">
+          <div class="insight-action">
+            <div class="action-dot">1</div>
+            <div class="action-text"><strong>Evaluate campaign budget pacing and ad freshness.</strong> If the Indeed job post hasn't been refreshed or sponsored recently, a repost or boost can restore visibility and volume.</div>
+          </div>
+          <div class="insight-action">
+            <div class="action-dot">2</div>
+            <div class="action-text"><strong>Discuss targeting expansion with the client</strong> — additional locations, broader radius, or alternative titles if volume continues declining into Week 6.</div>
+          </div>
+          <div class="insight-action">
+            <div class="action-dot">3</div>
+            <div class="action-text"><strong>Prioritize the scheduling bottleneck first.</strong> More applicants entering a broken scheduling step won't produce hires. Fix the middle of the funnel before scaling the top.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INSIGHT 4: Started working anomaly -->
+    <div class="insight-card" id="ins4">
+      <div class="insight-trigger" onclick="toggleInsight('ins4')">
+        <div class="insight-icon">🔍</div>
+        <div class="insight-header">
+          <div class="insight-type">Data Flag · Pipeline Integrity</div>
+          <div class="insight-title">1 "Started Working" recorded with 0 formal hires — verify data entry</div>
+        </div>
+        <span class="insight-badge badge-info">Flag</span>
+        <span class="insight-chevron">▼</span>
+      </div>
+      <div class="insight-body">
+        <div class="insight-text">
+          The tracker shows 1 candidate in "Started Working" status (Week 4) with 0 candidates logged under "Hired." This skip in the funnel hierarchy is inconsistent and may indicate a manual stage update that bypassed the Hired step, a candidate fast-tracked outside the standard process, or a data entry error. Either way, it needs to be reconciled before the next reporting cycle.
+        </div>
+        <div class="insight-actions">
+          <div class="insight-action">
+            <div class="action-dot">1</div>
+            <div class="action-text"><strong>Confirm with the client</strong> whether this candidate went through the full process or was placed through an alternate channel. Update the record accordingly.</div>
+          </div>
+          <div class="insight-action">
+            <div class="action-dot">2</div>
+            <div class="action-text"><strong>Correct the pipeline data</strong> in the tracker and Soter platform to maintain accurate conversion metrics for future reports and DSP reviews.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- TAKEAWAYS -->
+  <div class="section-header">
+    <div class="section-title">Key Takeaways</div>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="takeaways-card">
+    <div class="takeaways-title">
+      📌 Summary for Next Sync
+    </div>
+    <div class="takeaways-list">
+      <div class="takeaway-item">
+        <div class="takeaway-num">01</div>
+        <div class="takeaway-text">The campaign has a <strong>strong top of funnel</strong>: 86 applicants, 52.3% qualification rate, consistent week-over-week. Targeting and prescreen logic are well-tuned and should remain unchanged.</div>
+      </div>
+      <div class="takeaway-item">
+        <div class="takeaway-num">02</div>
+        <div class="takeaway-text">The <strong>critical gap is at scheduling</strong>: 11 candidates entered the scheduling stage, only 1 confirmed. This is the single highest-priority item for the next sync — root cause must be identified before anything else.</div>
+      </div>
+      <div class="takeaway-item">
+        <div class="takeaway-num">03</div>
+        <div class="takeaway-text"><strong>Volume is decelerating</strong>. Not urgent yet, but needs monitoring. If Week 6 drops below 15 applicants, a campaign refresh or targeting expansion should be activated.</div>
+      </div>
+      <div class="takeaway-item">
+        <div class="takeaway-num">04</div>
+        <div class="takeaway-text">The <strong>pipeline has not progressed past the first interview stage</strong>. No HM reviews, no offers, no formal hires. The funnel is intact structurally — the bottleneck is operational, not structural, which means it's fixable.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-brand">Soter · Customer Success</div>
+    <div class="footer-note">Care Design NYC · Report generated Mar 26, 2026</div>
+  </div>
+
+</div>
+
+<script>
+function toggleInsight(id) {
+  const card = document.getElementById(id);
+  card.classList.toggle('open');
+}
+</script>
+
+</body>
+</html>
